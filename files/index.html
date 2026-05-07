@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>School Escape Online 🏃‍♂️💨</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== START SCREEN ===== -->
+  <div id="startScreen" class="screen active">
+    <div class="start-bg-grid"></div>
+    <div class="start-content">
+      <div class="logo-wrapper">
+        <div class="logo-emoji">🏫</div>
+        <h1 class="logo-title">SCHOOL<br><span>ESCAPE</span></h1>
+        <div class="logo-sub">ONLINE</div>
+      </div>
+      <div class="start-stats">
+        <div class="stat-pill">⚡ Fast Rounds</div>
+        <div class="stat-pill">🔥 Meme Events</div>
+        <div class="stat-pill">🏆 Highscores</div>
+      </div>
+      <div class="highscore-display">
+        🏆 Best: <span id="bestScoreDisplay">0</span>
+      </div>
+      <button class="btn-main" id="startBtn">
+        <span>PLAY NOW</span>
+        <div class="btn-glow"></div>
+      </button>
+      <div class="controls-hint">
+        <span>⌨️ WASD / Arrow Keys</span>
+        <span>📱 Touch on Mobile</span>
+        <span>🏃 SHIFT to Sprint</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="gameScreen" class="screen">
+    <!-- HUD -->
+    <div id="hud">
+      <div class="hud-left">
+        <div class="hud-score">
+          <span class="hud-label">SCORE</span>
+          <span id="scoreDisplay">0</span>
+        </div>
+        <div class="hud-coins">
+          <span>🪙</span>
+          <span id="coinsDisplay">0</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="event-banner" id="eventBanner"></div>
+        <div class="timer-wrap">
+          <div class="timer-label">TIME</div>
+          <div id="timerDisplay" class="timer-val">2:00</div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="stamina-wrap">
+          <div class="hud-label">STAMINA</div>
+          <div class="stamina-bar-outer">
+            <div class="stamina-bar-inner" id="staminaBar"></div>
+          </div>
+        </div>
+        <button class="pause-btn" id="pauseBtn">⏸</button>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Mobile Controls -->
+    <div id="mobileControls">
+      <div class="joystick-zone" id="joystickZone">
+        <div class="joystick-base">
+          <div class="joystick-knob" id="joystickKnob"></div>
+        </div>
+      </div>
+      <div class="mobile-btns">
+        <button class="mobile-action-btn" id="sprintBtn">⚡<br>SPRINT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PAUSE SCREEN ===== -->
+  <div id="pauseScreen" class="screen overlay-screen">
+    <div class="modal-box">
+      <div class="modal-icon">⏸</div>
+      <h2>PAUSED</h2>
+      <button class="btn-main sm" id="resumeBtn">▶ RESUME</button>
+      <button class="btn-secondary" id="restartFromPauseBtn">🔄 RESTART</button>
+      <button class="btn-secondary" id="menuFromPauseBtn">🏠 MENU</button>
+    </div>
+  </div>
+
+  <!-- ===== GAME OVER SCREEN ===== -->
+  <div id="gameOverScreen" class="screen overlay-screen">
+    <div class="modal-box gameover">
+      <div class="modal-icon" id="gameOverIcon">😭</div>
+      <h2 id="gameOverTitle">CAUGHT!</h2>
+      <p id="gameOverReason">The teacher got you...</p>
+      <div class="final-stats">
+        <div class="final-stat">
+          <span class="final-label">SCORE</span>
+          <span class="final-val" id="finalScore">0</span>
+        </div>
+        <div class="final-stat">
+          <span class="final-label">COINS</span>
+          <span class="final-val" id="finalCoins">0</span>
+        </div>
+        <div class="final-stat">
+          <span class="final-label">BEST</span>
+          <span class="final-val" id="finalBest">0</span>
+        </div>
+      </div>
+      <div class="new-record" id="newRecord" style="display:none">🎉 NEW RECORD!</div>
+      <button class="btn-main" id="retryBtn">🔄 PLAY AGAIN</button>
+      <button class="btn-secondary" id="menuFromGameOverBtn">🏠 MENU</button>
+    </div>
+  </div>
+
+  <!-- ===== WIN SCREEN ===== -->
+  <div id="winScreen" class="screen overlay-screen">
+    <div class="modal-box win">
+      <div class="modal-icon">🎉</div>
+      <h2>ESCAPED!</h2>
+      <p>You got out of school! Legend!</p>
+      <div class="final-stats">
+        <div class="final-stat">
+          <span class="final-label">SCORE</span>
+          <span class="final-val" id="winScore">0</span>
+        </div>
+        <div class="final-stat">
+          <span class="final-label">COINS</span>
+          <span class="final-val" id="winCoins">0</span>
+        </div>
+        <div class="final-stat">
+          <span class="final-label">TIME LEFT</span>
+          <span class="final-val" id="winTimeLeft">0s</span>
+        </div>
+      </div>
+      <div class="new-record" id="winNewRecord" style="display:none">🎉 NEW RECORD!</div>
+      <button class="btn-main" id="retryWinBtn">🔄 PLAY AGAIN</button>
+      <button class="btn-secondary" id="menuFromWinBtn">🏠 MENU</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
